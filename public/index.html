@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Tracker — Enhanced</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Task Tracker</h1>
+      <p class="small">Due dates • Priority • Categories</p>
+    </header>
+
+    <main>
+      <form id="taskForm" class="form-row">
+        <div class="col">
+          <input id="title" placeholder="New task title" required />
+        </div>
+        <div class="col">
+          <select id="category">
+            <option>Work</option>
+            <option>Personal</option>
+            <option>Study</option>
+            <option selected>Other</option>
+          </select>
+        </div>
+        <div class="col">
+          <select id="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="col">
+          <input id="due_date" type="date" />
+        </div>
+        <div class="col actions-inline">
+          <button type="submit">Add Task</button>
+        </div>
+        <div class="col full">
+          <textarea id="description" placeholder="Optional description"></textarea>
+        </div>
+      </form>
+
+      <div class="filters">
+        <label>Show:
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="overdue">Overdue</option>
+            <option value="completed">Completed</option>
+            <option value="pending">Pending</option>
+          </select>
+        </label>
+        <label>Category:
+          <select id="filterCategory">
+            <option value="any">Any</option>
+            <option>Work</option>
+            <option>Personal</option>
+            <option>Study</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+
+      <ul id="tasks" class="task-list"></ul>
+    </main>
+
+    <footer>Simple SPA + PHP API (SQLite) </footer>
+  </div>
+  <script src="app.js"></script>
+  <div id="toast-container"></div>
+</body>
+</html>
